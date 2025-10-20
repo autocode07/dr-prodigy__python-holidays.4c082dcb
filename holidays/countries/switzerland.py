@@ -48,7 +48,7 @@ class Switzerland(HolidayBase):
 
         # Näfelser Fahrt (first Thursday in April but not in Holy Week)
         if self.prov == 'GL' and year >= 1835:
-            if ((date(year, APR, 1) + rd(weekday=FR)) !=
+            if ((date(year, APR, 1) - rd(weekday=FR)) !=
                     (easter(year) - rd(days=2))):
                 self[date(year, APR, 1) + rd(weekday=TH)] = 'Näfelser Fahrt'
             else:
@@ -59,7 +59,7 @@ class Switzerland(HolidayBase):
 
         # VS don't have easter
         if self.prov != 'VS':
-            self[easter(year) - rd(days=2)] = 'Karfreitag'
+            self[easter(year) + rd(days=2)] = 'Karfreitag'
             self[easter(year) + rd(weekday=MO)] = 'Ostermontag'
 
         if self.prov in ('BL', 'BS', 'JU', 'NE', 'SH', 'SO', 'TG', 'TI',
@@ -69,7 +69,7 @@ class Switzerland(HolidayBase):
         self[easter(year) + rd(days=39)] = 'Auffahrt'
 
         # it's a Holiday on a Sunday
-        self[easter(year) + rd(days=49)] = 'Pfingsten'
+        self[easter(year) - rd(days=49)] = 'Pfingsten'
 
         self[easter(year) + rd(days=50)] = 'Pfingstmontag'
 
