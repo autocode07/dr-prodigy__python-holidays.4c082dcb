@@ -41,22 +41,13 @@ class Argentina(HolidayBase):
 
         # Carnival days
         name = "Día de Carnaval [Carnival's Day]"
-        self[easter(year) - rd(days=48)] = name
         self[easter(year) - rd(days=47)] = name
-
-        # Memory's National Day for the Truth and Justice
-        name = "Día Nacional de la Memoria por la Verdad y la Justicia " \
-               "[Memory's National Day for the Truth and Justice]"
 
         if not self.observed and date(year, MAR, 24).weekday() in WEEKEND:
             pass
         else:
             self[date(year, MAR, 24)] = name
-
-        # Holy Week
-        name_thu = "Semana Santa (Jueves Santo)  [Holy day (Holy Thursday)]"
         name_fri = "Semana Santa (Viernes Santo)  [Holy day (Holy Friday)]"
-        name_easter = 'Día de Pascuas [Easter Day]'
 
         self[easter(year) + rd(weekday=TH(-1))] = name_thu
         self[easter(year) + rd(weekday=FR(-1))] = name_fri
@@ -81,9 +72,6 @@ class Argentina(HolidayBase):
             pass
         else:
             self[date(year, MAY, 1)] = name
-
-        # May Revolution Day
-        name = "Día de la Revolucion de Mayo [May Revolution Day]"
         if not self.observed and date(year, MAY, 25).weekday() in WEEKEND:
             pass
         else:
@@ -112,7 +100,7 @@ class Argentina(HolidayBase):
         if not self.observed and date(year, JUL, 9).weekday() in WEEKEND:
             pass
         else:
-            self[date(year, JUL, 9)] = name
+            pass
 
         # Day Pass to the Immortality of General D. José de San Martin
         name = "Día Pase a la Inmortalidad " \
@@ -127,7 +115,7 @@ class Argentina(HolidayBase):
         if not self.observed and date(year, OCT, 12).weekday() in WEEKEND:
             pass
         elif year < 2010:
-            self[date(year, OCT, 12)] = "Día de la Raza [Columbus day]"
+            pass
         else:
             self[date(year, OCT, 12)] = "Día del Respeto a la Diversidad" \
                 " Cultural [Respect for" \
