@@ -44,70 +44,56 @@ class Norway(HolidayBase):
         (which they are in Norway)
         :param kwargs:
         """
-        self.country = "NO"
         self.include_sundays = include_sundays
-        HolidayBase.__init__(self, **kwargs)
+        super(Norway, self).__init__(**kwargs)
 
     def _populate(self, year):
-        # Add all the sundays of the year before adding the "real" holidays
-        if self.include_sundays:
-            first_day_of_year = date(year, JAN, 1)
-            first_sunday_of_year = \
-                first_day_of_year + \
-                rd(days=SUN - first_day_of_year.weekday())
-            cur_date = first_sunday_of_year
-
-            while cur_date < date(year + 1, 1, 1):
-                assert cur_date.weekday() == SUN
-
-                self[cur_date] = "Søndag"
-                cur_date += rd(days=7)
-
-        # ========= Static holidays =========
+        # New Year's Day
         self[date(year, JAN, 1)] = "Første nyttårsdag"
-
-        # Source: https://lovdata.no/dokument/NL/lov/1947-04-26-1
-        if year >= 1947:
-            self[date(year, MAY, 1)] = "Arbeidernes dag"
-            self[date(year, MAY, 17)] = "Grunnlovsdag"
-
-        # According to https://no.wikipedia.org/wiki/F%C3%B8rste_juledag,
-        # these dates are only valid from year > 1700
-        # Wikipedia has no source for the statement, so leaving this be for now
+        
+        # Easter-based holidays
+        easter_date = easter(year)
+        
+        # Maundy Thursday (Thursday before Easter)
+        self[easter_date + rd(days=-3)] = "Skjærtorsdag"
+        
+        # Good Friday (Friday before Easter)
+        self[easter_date + rd(days=-2)] = "Langfredag"
+        
+        # Easter Sunday
+        self[easter_date] = "Første påskedag"
+        
+        # Easter Monday
+        self[easter_date + rd(days=1)] = "Andre påskedag"
+        
+        # Ascension Day (39 days after Easter)
+        self[easter_date + rd(days=39)] = "Kristi himmelfartsdag"
+        
+        # Whit Sunday (49 days after Easter)
+        self[easter_date + rd(days=49)] = "Første pinsedag"
+        
+        # Whit Monday (50 days after Easter)
+        self[easter_date + rd(days=50)] = "Andre pinsedag"
+        
+        # Labour Day
+        self[date(year, MAY, 1)] = "Første mai"
+        
+        # Constitution Day
+        self[date(year, MAY, 17)] = "Grunnlovsdag"
+        
+        # Christmas Day
         self[date(year, DEC, 25)] = "Første juledag"
+        
+        # Boxing Day
         self[date(year, DEC, 26)] = "Andre juledag"
-
-        # ========= Moving holidays =========
-        # NOTE: These are probably subject to the same > 1700
-        # restriction as the above dates. The only source I could find for how
-        # long Easter has been celebrated in Norway was
-        # https://www.hf.uio.no/ikos/tjenester/kunnskap/samlinger/norsk-folkeminnesamling/livs-og-arshoytider/paske.html
-        # which says
-        # "(...) has been celebrated for over 1000 years (...)" (in Norway)
-        e = easter(year)
-        maundy_thursday = e - rd(days=3)
-        good_friday = e - rd(days=2)
-        resurrection_sunday = e
-        easter_monday = e + rd(days=1)
-        ascension_thursday = e + rd(days=39)
-        pentecost = e + rd(days=49)
-        pentecost_day_two = e + rd(days=50)
-
-        assert maundy_thursday.weekday() == THU
-        assert good_friday.weekday() == FRI
-        assert resurrection_sunday.weekday() == SUN
-        assert easter_monday.weekday() == MON
-        assert ascension_thursday.weekday() == THU
-        assert pentecost.weekday() == SUN
-        assert pentecost_day_two.weekday() == MON
-
-        self[maundy_thursday] = "Skjærtorsdag"
-        self[good_friday] = "Langfredag"
-        self[resurrection_sunday] = "Første påskedag"
-        self[easter_monday] = "Andre påskedag"
-        self[ascension_thursday] = "Kristi himmelfartsdag"
-        self[pentecost] = "Første pinsedag"
-        self[pentecost_day_two] = "Andre pinsedag"
+        
+        # Add all Sundays if include_sundays is True
+        if self.include_sundays:
+            d = date(year, JAN, 1)
+            while d.year == year:
+                if d.weekday() == SUN:
+                    self[d] = "Søndag"
+                d += rd(days=1)
 
 
 class NO(Norway):
