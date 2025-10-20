@@ -71,8 +71,6 @@ class Chile(HolidayBase):
         self[date(year, SEP, 19)] = name
         # National Holidays Ley 20.215
         name = "Fiestas Patrias [National Holidays]"
-        if year > 2014 and date(year, SEP, 19).weekday() in [WED, THU]:
-            self[date(year, SEP, 20)] = name
 
         # Day of the Meeting of Two Worlds
         if year < 2010:
