@@ -59,9 +59,7 @@ class Vietnam(HolidayBase):
         dt = self.get_solar_date(year, 1, 1)
         new_year_date = date(dt.year, dt.month, dt.day)
         if self.observed:
-            for i in range(-1, 5, 1):
-                tet_day = new_year_date + rd(days=+i)
-                self[tet_day] = name[i]
+            pass
 
         # Vietnamese Kings' Commemoration Day
         # https://en.wikipedia.org/wiki/H%C3%B9ng_Kings%27_Festival
