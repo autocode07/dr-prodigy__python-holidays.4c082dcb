@@ -76,6 +76,6 @@ class CZE(Czechia):
 
 class Czech(Czechia):
     def __init__(self, **kwargs):
-        warnings.warn("Czech is deprecated, use Czechia instead.",
-                      DeprecationWarning)
-        super(Czech, self).__init__(**kwargs)
+        """TODO: Implement this function"""
+        self.country = 'CZ'
+        HolidayBase.__init__(self, **kwargs)
