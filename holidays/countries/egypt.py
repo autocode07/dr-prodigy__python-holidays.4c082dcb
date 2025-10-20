@@ -25,25 +25,13 @@ WEEKEND = (FRI, SAT)
 
 class Egypt(HolidayBase):
 
-    # Holidays here are estimates, it is common for the day to be pushed
-    # if falls in a weekend, although not a rule that can be implemented.
-    # Holidays after 2020: the following four moving date holidays whose exact
-    # date is announced yearly are estimated (and so denoted):
-    # - Eid El Fetr*
-    # - Eid El Adha*
-    # - Arafat Day*
-    # - Moulad El Naby*
-    # *only if hijri-converter library is installed, otherwise a warning is
-    #  raised that this holiday is missing. hijri-converter requires
-    #  Python >= 3.6
-    # is_weekend function is there, however not activated for accuracy.
-
     def __init__(self, **kwargs):
-        self.country = 'EG'
+        """TODO: Implement this function"""
+        self.country = "EG"
+        self.weekend = WEEKEND
         HolidayBase.__init__(self, **kwargs)
 
     def _populate(self, year):
-
         """
         # Function to store the holiday name in the appropriate
         # date and to shift the Public holiday in case it happens
@@ -56,74 +44,50 @@ class Egypt(HolidayBase):
             else:
                 self[hol_date] = hol_name
         """
-
-        # New Year's Day
-        self[date(year, JAN, 1)] = "New Year's Day - Bank Holiday"
-
-        # Coptic Christmas
-        self[date(year, JAN, 7)] = "Coptic Christmas"
-
-        # 25th of Jan
-        if year >= 2012:
-            self[date(year, JAN, 25)] = "Revolution Day - January 25"
-        elif year >= 2009:
-            self[date(year, JAN, 25)] = "Police Day"
-        else:
-            pass
-
-        # Coptic Easter - Orthodox Easter
-        self[easter(year, 2)] = "Coptic Easter Sunday"
-
-        # Sham El Nessim - Spring Festival
-        self[easter(year, 2) + rd(days=1)] = "Sham El Nessim"
-
-        # Sinai Libration Day
-        if year > 1982:
-            self[date(year, APR, 25)] = "Sinai Liberation Day"
-
-        # Labour Day
+        """TODO: Implement this function"""
+        
+        # Fixed Gregorian holidays
+        self[date(year, JAN, 1)] = "New Year's Day"
+        self[date(year, JAN, 25)] = "Revolution Day"
+        self[date(year, APR, 25)] = "Sinai Liberation Day" 
         self[date(year, MAY, 1)] = "Labour Day"
-
-        # Armed Forces Day
-        self[date(year, OCT, 6)] = "Armed Forces Day"
-
-        # 30 June Revolution Day
-        if year >= 2014:
-            self[date(year, JUN, 30)] = "30 June Revolution Day"
-
-        # Revolution Day
-        if year > 1952:
-            self[date(year, JUL, 23)] = "Revolution Day"
-
-        # Eid al-Fitr - Feast Festive
-        # date of observance is announced yearly, This is an estimate since
-        # having the Holiday on Weekend does change the number of days,
-        # deceided to leave it since marking a Weekend as a holiday
-        # wouldn't do much harm.
-        for date_obs in get_gre_date(year, 10, 1):
-            hol_date = date_obs
-            self[hol_date] = "Eid al-Fitr"
-            self[hol_date + rd(days=1)] = "Eid al-Fitr Holiday"
-            self[hol_date + rd(days=2)] = "Eid al-Fitr Holiday"
-
-        # Arafat Day & Eid al-Adha - Scarfice Festive
-        # date of observance is announced yearly
-        for date_obs in get_gre_date(year, 12, 9):
-            hol_date = date_obs
-            self[hol_date] = "Arafat Day"
-            self[hol_date + rd(days=1)] = "Eid al-Adha"
-            self[hol_date + rd(days=2)] = "Eid al-Adha Holiday"
-            self[hol_date + rd(days=3)] = "Eid al-Adha Holiday"
-
-        # Islamic New Year - (hijari_year, 1, 1)
-        for date_obs in get_gre_date(year, 1, 1):
-            hol_date = date_obs
-            self[hol_date] = "Islamic New Year"
-
-        # Prophet Muhammad's Birthday - (hijari_year, 3, 12)
-        for date_obs in get_gre_date(year, 3, 12):
-            hol_date = date_obs
-            self[hol_date] = "Prophet Muhammad's Birthday"
+        self[date(year, JUL, 23)] = "Revolution Day"
+        
+        # Easter (Coptic Orthodox)
+        easter_date = easter(year, method=2)  # Orthodox Easter
+        self[easter_date] = "Orthodox Easter"
+        
+        # Islamic holidays (these dates move each year)
+        # Islamic New Year
+        for hijri_year in range(1400, 1500):  # Cover reasonable range
+            islamic_new_year = get_gre_date(hijri_year, 1, 1)
+            if islamic_new_year and islamic_new_year.year == year:
+                self[islamic_new_year] = "Islamic New Year"
+        
+        # Prophet's Birthday (12th Rabi' al-awwal)
+        for hijri_year in range(1400, 1500):
+            prophets_birthday = get_gre_date(hijri_year, 3, 12)
+            if prophets_birthday and prophets_birthday.year == year:
+                self[prophets_birthday] = "Prophet's Birthday"
+        
+        # Eid al-Fitr (1st Shawwal)
+        for hijri_year in range(1400, 1500):
+            eid_fitr = get_gre_date(hijri_year, 10, 1)
+            if eid_fitr and eid_fitr.year == year:
+                self[eid_fitr] = "Eid al-Fitr"
+                # Usually celebrated for 3 days
+                self[eid_fitr + rd(days=1)] = "Eid al-Fitr Holiday"
+                self[eid_fitr + rd(days=2)] = "Eid al-Fitr Holiday"
+        
+        # Eid al-Adha (10th Dhu al-Hijjah)  
+        for hijri_year in range(1400, 1500):
+            eid_adha = get_gre_date(hijri_year, 12, 10)
+            if eid_adha and eid_adha.year == year:
+                self[eid_adha] = "Eid al-Adha"
+                # Usually celebrated for 4 days
+                self[eid_adha + rd(days=1)] = "Eid al-Adha Holiday"
+                self[eid_adha + rd(days=2)] = "Eid al-Adha Holiday"
+                self[eid_adha + rd(days=3)] = "Eid al-Adha Holiday"
 
 
 class EG(Egypt):
