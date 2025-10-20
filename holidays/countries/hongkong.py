@@ -304,14 +304,6 @@ class HongKong(HolidayBase):
         return 29 + ((self.g_lunar_month_days[lunar_year - self.START_YEAR] >>
                       lunar_month) & 0x01)
 
-    def lunar_year_days(self, year):
-        days = 0
-        months_day = self.g_lunar_month_days[year - self.START_YEAR]
-        for i in range(1, 13 if self.get_leap_month(year) == 0x0F else 14):
-            day = 29 + ((months_day >> i) & 0x01)
-            days += day
-        return days
-
     # Calculate the Gregorian date according to the lunar calendar
     def get_solar_date(self, year, month, day):
         span_days = 0
