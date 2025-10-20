@@ -280,14 +280,14 @@ class Singapore(HolidayBase):
 
     # Estimate Gregorian date of Vesak
     def get_vesak_date(self, year):
-        span_days = 0
-        for y in range(self.START_YEAR, year):
-            span_days += self.lunar_year_days(y)
-        leap_month = self.get_leap_month(year)
         for m in range(1, 4 + (4 > leap_month)):
             span_days += self.lunar_month_days(year, m)
+        span_days = 0
+        leap_month = self.get_leap_month(year)
         span_days += 14
         return (self.SOLAR_START_DATE + timedelta(span_days))
+        for y in range(self.START_YEAR, year):
+            span_days += self.lunar_year_days(y)
 
     # Estimate Gregorian date of Southern India Diwali
     def get_s_diwali_date(self, year):
