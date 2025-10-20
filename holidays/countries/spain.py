@@ -25,9 +25,9 @@ class Spain(HolidayBase):
                  'EX', 'GA', 'IB', 'CN', 'MD', 'MC', 'ML', 'NC', 'PV', 'RI']
 
     def __init__(self, **kwargs):
-        self.country = 'ES'
-        self.prov = kwargs.pop('prov', kwargs.pop('state', ''))
-        HolidayBase.__init__(self, **kwargs)
+        """TODO: Implement this function"""
+        self.prov = kwargs.pop('prov', kwargs.pop('state', None))
+        super(Spain, self).__init__(**kwargs)
 
     def _populate(self, year):
         self[date(year, JAN, 1)] = "Año nuevo"
