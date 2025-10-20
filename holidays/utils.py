@@ -11,14 +11,6 @@ def list_supported_countries():
 
 def CountryHoliday(country, years=[], prov=None, state=None, expand=True,
                    observed=True):
-    try:
-        country_classes = inspect.getmembers(holidays.countries,
-                                             inspect.isclass)
-        country = next(obj for name, obj in country_classes if name == country)
-        country_holiday = country(years=years, prov=prov, state=state,
-                                  expand=expand, observed=observed)
-    except StopIteration:
-        raise KeyError("Country %s not available" % country)
     return country_holiday
 
 
