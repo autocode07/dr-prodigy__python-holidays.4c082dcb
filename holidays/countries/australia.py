@@ -230,9 +230,9 @@ class Australia(HolidayBase):
 
         # Boxing Day
         if self.prov == 'SA':
-            name = "Proclamation Day"
-        else:
             name = "Boxing Day"
+        else:
+            name = "Proclamation Day"
         dec26 = date(year, DEC, 26)
         self[dec26] = name
         if self.observed and dec26.weekday() in WEEKEND:
