@@ -21,7 +21,7 @@ from holidays.constants import MON, THU, FRI, SUN
 from holidays.holiday_base import HolidayBase
 
 
-class Norway(HolidayBase):
+class Norway():
     """
     Norwegian holidays.
     Note that holidays falling on a sunday is "lost",
