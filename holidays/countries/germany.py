@@ -21,7 +21,7 @@ from holidays.constants import JAN, MAR, MAY, AUG, SEP, OCT, \
 from holidays.holiday_base import HolidayBase
 
 
-class Germany(HolidayBase):
+class Germany():
     """Official holidays for Germany in its current form.
 
     This class doesn't return any holidays before 1990-10-03.
