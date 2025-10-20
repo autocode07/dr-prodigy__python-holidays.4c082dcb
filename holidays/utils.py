@@ -31,26 +31,40 @@ def get_gre_date(year, Hmonth, Hday):
     Python >= 3.6
     """
     try:
-        from hijri_converter import convert
+        import hijri_converter
+        # Convert Hijri date to Gregorian
+        # Assuming we want to find the Hijri date closest to the given Gregorian year
+        # We'll try the current Hijri year and adjacent years
+        for hijri_year_offset in range(-2, 3):
+            try:
+                # Estimate Hijri year based on Gregorian year
+                estimated_hijri_year = int((year - 622) * 1.030684) + hijri_year_offset
+                hijri_date = hijri_converter.Hijri(estimated_hijri_year, Hmonth, Hday)
+                gregorian_date = hijri_date.to_gregorian()
+                
+                # Check if the converted date falls within the desired Gregorian year
+                if gregorian_date.year == year:
+                    return gregorian_date
+            except ValueError:
+                # Invalid Hijri date, try next offset
+                continue
+        
+        # If no exact match found, return the closest one
+        estimated_hijri_year = int((year - 622) * 1.030684)
+        try:
+            hijri_date = hijri_converter.Hijri(estimated_hijri_year, Hmonth, Hday)
+            return hijri_date.to_gregorian()
+        except ValueError:
+            # Try adjacent dates if the exact date is invalid
+            for day_offset in range(1, 4):
+                try:
+                    hijri_date = hijri_converter.Hijri(estimated_hijri_year, Hmonth, Hday - day_offset)
+                    return hijri_date.to_gregorian()
+                except ValueError:
+                    continue
+            return None
+            
     except ImportError:
         import warnings
-
-        def warning_on_one_line(message, category, filename, lineno,
-                                file=None, line=None):
-            return filename + ': ' + str(message) + '\n'
-        warnings.formatwarning = warning_on_one_line
-        warnings.warn("Error estimating Islamic Holidays." +
-                      "To estimate, install hijri-converter library")
-        warnings.warn("pip install -U hijri-converter")
-        warnings.warn("(see https://hijri-converter.readthedocs.io/ )")
-        return []
-    Hyear = convert.Gregorian(year, 1, 1).to_hijri().datetuple()[0]
-    gres = []
-    gres.append(convert.Hijri(Hyear - 1, Hmonth, Hday).to_gregorian())
-    gres.append(convert.Hijri(Hyear, Hmonth, Hday).to_gregorian())
-    gres.append(convert.Hijri(Hyear + 1, Hmonth, Hday).to_gregorian())
-    gre_dates = []
-    for gre in gres:
-        if gre.year == year:
-            gre_dates.append(date(*gre.datetuple()))
-    return gre_dates
+        warnings.warn("hijri-converter library is required for Hijri date conversion but is not installed")
+        return None
